@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test'
 
 const pages = [
-  { name: 'home', path: '/', heading: 'HifiWi.fi' },
+  { name: 'home', path: '/', heading: 'HifiWi.fi', canonical: '/' },
   { name: 'blog', path: '/blog/', heading: 'Recent Blog Posts' },
   { name: 'archive-2023', path: '/blog/2023/', heading: '2023 Blog Posts' },
   { name: 'archive-2025', path: '/blog/2025/', heading: '2025 Blog Posts' },
-  { name: 'introduction', path: '/blog/2023/introducing-hifiwifi/' },
-  { name: 'gumcast', path: '/blog/2025/gumcast-ceases-operation/' }
+  { name: 'introduction', path: '/blog/2023/introducing-hifiwifi/', canonical: '/blog/2023/introducing-hifiwifi/' },
+  { name: 'gumcast', path: '/blog/2025/gumcast-ceases-operation/', canonical: '/blog/2025/gumcast-ceases-operation/' }
 ]
 
 for (const entry of pages) {
@@ -29,6 +29,10 @@ for (const entry of pages) {
 
     const response = await page.goto(entry.path)
     expect(response.status()).toBe(200)
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(entry.canonical ? 1 : 0)
+    if (entry.canonical) {
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', `https://hifiwi.fi${entry.canonical}`)
+    }
     await expect(page.locator('main')).toBeVisible()
     await expect(page.locator('h1')).toHaveCount(1)
     if (entry.heading) await expect(page.locator('h1')).toHaveAccessibleName(entry.heading)
@@ -130,6 +134,11 @@ for (const entry of pages) {
       await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
       await expect(page.locator('body')).toHaveCSS('background-image', 'none')
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+
+      const referral = '/?ref=blog.thenotification.app'
+      expect((await page.goto(referral)).status()).toBe(200)
+      await expect(page).toHaveURL(`${baseURL}${referral}`)
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://hifiwi.fi/')
     }
   })
 }

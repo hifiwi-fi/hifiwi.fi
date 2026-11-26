@@ -8,6 +8,8 @@ import { html, raw, render } from 'fragtml'
  * @typedef {{
  *  title?: string,
  *  siteName: string,
+ *  siteUrl: string,
+ *  noindex?: boolean,
  *  basePath?: string,
  *  mastodonUrl: string,
  *  discordUrl: string
@@ -17,6 +19,7 @@ import { html, raw, render } from 'fragtml'
 /**
  * @typedef {object} RootLayoutParams
  * @property {RootLayoutVars} vars
+ * @property {{ path: string }} page
  * @property {string | HtmlResult} children
  * @property {string[]} [scripts]
  * @property {string[]} [styles]
@@ -30,14 +33,18 @@ function rootLayout ({
   vars: {
     title,
     siteName,
+    siteUrl,
+    noindex,
     basePath,
     mastodonUrl,
     discordUrl
   },
   scripts,
   styles,
-  children
+  children,
+  page: { path }
 }) {
+  const canonicalUrl = `${siteUrl}/${path}${path && !path.endsWith('.html') ? '/' : ''}`
   return render(html`<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -45,6 +52,7 @@ function rootLayout ({
     <title>${title ? `${title}` : ''}${title && siteName ? ' | ' : ''}${siteName}</title>
     <meta name="viewport" content="width=device-width, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
+    ${noindex ? null : html`<link rel="canonical" href="${canonicalUrl}" />`}
 
     <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
