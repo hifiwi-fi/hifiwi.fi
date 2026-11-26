@@ -6,6 +6,10 @@
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution guidelines.
 
+## Screenshot
+
+![HifiWi.fi homepage screenshot](https://neocities.org/site_screenshots/22/25/hifiwifi/index.html.540x405.webp)
+
 ## License
 
 GPL-3.0-or-later

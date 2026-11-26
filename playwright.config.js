@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './playwright',
+  forbidOnly: Boolean(process.env['CI']),
   fullyParallel: true,
   workers: 4,
   reporter: [['list'], ['html', { open: 'never' }]],

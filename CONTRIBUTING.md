@@ -18,7 +18,7 @@ Blog listings, feeds, and the sitemap receive explicitly subscribed collections 
 
 The global-data producer uses DOMstack's `changes`, `previousState`, and `setState` hooks for progressive watch rebuilds. It retains structured-cloneable metadata keyed by `sourceId`, removes deleted sources, and invalidates cached feed HTML only for upserted pages. Unchanged feed articles reuse their rendered HTML; a reset rebuilds the cache. DOMstack fingerprints the published data keys and rebuilds only affected `dataDeps` subscribers. Keep page instances and render functions out of retained state.
 
-Run `npm test` to check lint, types, unit tests, and the production build. Run `npm run test:unit` for the global-data reset/delta regression tests. After stylesheet updates, visually check the home page, blog indexes, and articles in light/dark modes and at mobile/desktop widths.
+Run `npm test` to check lint, types, unit tests, the production build, and browser tests. Run `npm run test:unit` for the global-data reset/delta regression tests. After stylesheet updates, visually check the home page, blog indexes, and articles in light/dark modes and at mobile/desktop widths.
 
 ## Media
 
@@ -34,17 +34,17 @@ Run `npm run generate-icon` after regenerating the logos. `favicon-config.js` se
 
 ## Browser verification
 
-Install the Playwright browsers once, then run the separate browser suite:
+Install the Playwright browsers once before running `npm test`, or run only the browser suite with `npm run test:playwright`:
 
 ```sh
 npx playwright install chromium webkit
-npm run browser:test
+npm run test:playwright
 npm run browser:report
 ```
 
-On Linux CI, use `npx playwright install --with-deps chromium webkit` to install browser system dependencies too. Browser checks are intentionally separate from `npm test`.
+On Linux CI, use `npx playwright install --with-deps chromium webkit` to install browser system dependencies too.
 
-`playwright.config.js` starts and stops a production DOMstack preview on port 4173. The suite in `tests/site.spec.js` checks all six pages in Chromium and WebKit at desktop (1440×1000) and mobile (390×844) sizes, in light and dark modes. It verifies local responses, browser errors, image loading, horizontal overflow, theme variables, stylesheet ownership, and visible keyboard focus. External requests are stubbed so tests do not send analytics or depend on third-party availability.
+`playwright.config.js` starts and stops a production DOMstack preview on port 4173. The suite in `playwright/site.spec.js` checks all six pages in Chromium and WebKit at desktop (1440×1000) and mobile (390×844) sizes, in light and dark modes. It verifies local responses, browser errors, image loading, horizontal overflow, theme variables, stylesheet ownership, and visible keyboard focus. External requests are stubbed so tests do not send analytics or depend on third-party availability.
 
 Each run saves full-page screenshots under `test-results/` and attaches them to the HTML report in `playwright-report/`; both directories are ignored by Git. These are screenshots for manual review, not approved pixel-diff baselines. Mobile projects emulate a mobile viewport/touch environment, not physical devices.
 
