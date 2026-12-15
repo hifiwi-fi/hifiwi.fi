@@ -19,7 +19,7 @@
     "classnames": "^2.3.2",
     "favicons": "^7.3.1",
     "fragtml": "^0.0.9",
-    "jsonfeed-to-atom": "^1.2.4",
+    "jsonfeed-to-atom": "^2.0.0",
     "neostandard": "^0.13.0",
     "npm-run-all2": "^9.0.0",
     "p-map": "^7.0.2",
