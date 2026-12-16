@@ -5,7 +5,7 @@
   "version": "0.0.1",
   "type": "module",
   "engines": {
-    "node": ">=24",
+    "node": "^24.15.0 || ^26.0.0",
     "npm": ">=11"
   },
   "author": "Bret Comnes <bcomnes@gmail.com> (https://bret.io)",
@@ -25,7 +25,8 @@
     "p-map": "^7.0.2",
     "releasearoni": "^0.2.0",
     "sharp": "^0.35.5",
-    "typescript": "~7.0.2"
+    "typescript": "~7.0.2",
+    "xmlbuilder2": "^5.1.1"
   },
   "dependencies": {
     "highlight.js": "^11.5.0",

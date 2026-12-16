@@ -2,7 +2,7 @@
  * @import { DataDeps, TemplateAsyncIterator } from '@domstack/static/types.js'
  * @import { FeedData } from './global.data.js'
  */
-import jsonfeedToAtom from 'jsonfeed-to-atom'
+import { jsonfeedToAtom } from 'jsonfeed-to-atom'
 
 /** @satisfies {DataDeps<FeedData>} */
 export const dataDeps = ['feedItems']
@@ -30,16 +30,16 @@ export default async function * feedsTemplate ({
   data
 }) {
   const jsonFeed = {
-    version: 'https://jsonfeed.org/version/1',
+    version: /** @type {const} */ ('https://jsonfeed.org/version/1.1'),
     title: siteName,
     home_page_url: siteUrl,
     feed_url: `${siteUrl}/feed.json`,
     description: siteDescription,
-    author: {
+    authors: [{
       name: authorName,
       url: authorUrl,
       avatar: authorImgUrl
-    },
+    }],
     items: data.feedItems
   }
 
