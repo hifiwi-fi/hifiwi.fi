@@ -2,7 +2,7 @@
  * @import { DataDeps, TemplateAsyncIterator } from '@domstack/static/types.js'
  * @import { FeedData } from './global.data.js'
  */
-import { jsonfeedToAtom } from 'jsonfeed-to-atom'
+import { jsonfeedToRSS } from 'jsonfeed-to-rss'
 
 /** @satisfies {DataDeps<FeedData>} */
 export const dataDeps = ['feedItems']
@@ -48,7 +48,7 @@ export default async function * feedsTemplate ({
     outputName: 'feed.json'
   }
 
-  const atom = jsonfeedToAtom(jsonFeed)
+  const atom = jsonfeedToRSS(jsonFeed, { format: 'atom' })
 
   yield {
     content: atom,
